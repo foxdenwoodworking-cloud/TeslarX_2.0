@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  orchestrator:
+    build:
+      context: ../../
+      dockerfile: infra/docker/Dockerfile.orchestrator
+    container_name: txm_orchestrator
+    restart: always
+
+  worker:
+    build:
+      context: ../../
+      dockerfile: infra/docker/Dockerfile.worker
+    container_name: txm_worker
+    restart: always
+
+  scout:
+    build:
+      context: ../../
+      dockerfile: infra/docker/Dockerfile.scout
+    container_name: txm_scout
+    restart: always
+
+  drone:
+    build:
+      context: ../../
+      dockerfile: infra/docker/Dockerfile.drone
+    container_name: txm_drone
+    restart: always
+
+  gitpull:
+    build:
+      context: ../../
+      dockerfile: infra/docker/Dockerfile.gitpull
+    container_name: txm_gitpull
+    restart: always

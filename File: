@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+INSTALLERS=(
+  "install_webhooks.sh"
+  "install_revenue.sh"
+  "install_sentinelxl.sh"
+  "ignite_all_crowns.sh"
+)
+
+echo "========================================"
+echo "   TESLARX_2.0 — INSTALLER VERIFICATION"
+echo "========================================"
+
+for FILE in "${INSTALLERS[@]}"; do
+    if [ -f "$HOME/TeslarX_2.0/infra/install/$FILE" ]; then
+        if [ -x "$HOME/TeslarX_2.0/infra/install/$FILE" ]; then
+            echo "[OK] $FILE exists and is executable"
+        else
+            echo "[FIX] $FILE exists but is NOT executable"
+        fi
+    else
+        echo "[MISSING] $FILE"
+    fi
+done
+
+echo "========================================"
+echo "Verification complete."
+echo "========================================"

@@ -1,0 +1,5 @@
+FROM alpine:latest
+WORKDIR /repo
+RUN apk add --no-cache git openssh
+COPY gitpull.sh .
+CMD ["sh", "gitpull.sh"]

@@ -1,0 +1,10 @@
+[Unit]
+Description=Teslar Scout Service
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/aaron/TeslarX_2.0/runtime/scout/scout.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

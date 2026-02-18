@@ -1,0 +1,10 @@
+[Unit]
+Description=Teslar GitPull Service
+After=network.target
+
+[Service]
+ExecStart=/bin/sh /home/aaron/TeslarX_2.0/runtime/gitpull/gitpull.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
